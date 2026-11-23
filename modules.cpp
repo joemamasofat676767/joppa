@@ -105,12 +105,14 @@ extern "C" __attribute__((visibility("default"))){
 		*UsrData = new GoodMap();
 	
 		std::ifstream configs_file("config.txt");
-		// 0 knowledge file, 1 knowledge buckets
+		// 0 knowledge file, 1 knowledge buckets, 2 embedding lens
 		int configs_i = 0;
 		// bucket size & how many
 		std::vector<int> knowledge_buckets;
 		std::ifstream knowledge_file;
 		std::string line;
+		int EmbeddingsLens;
+		std::stringstream line_stream;
 		while(std::getline(configs_file, line)){
 			if(line.at(0) == '#' || line.empty()){
 				continue;
@@ -120,11 +122,15 @@ extern "C" __attribute__((visibility("default"))){
 					knowledge_file.open(line, std::ios::binary);
 					break;
 				case 1:
-					std::stringstream line_stream(line);
+					line_stream.str(line);
 					uint16_t temp;
 					while(line_stream >> temp){
 						knowledge_buckets.push_back(temp);
 					}
+					break;
+				case 2:
+					line_stream.str(line);
+					line_stream >> EmbeddingsLens;
 					break;
 			}
 			configs_i++;
@@ -155,6 +161,27 @@ extern "C" __attribute__((visibility("default"))){
 				(*UsrData)->add(std::move(knowledge_keys_temp), std::move(knowledge_values_temp));
 			}
 			knowledge_buckets_i += 2;
+		}
+		char temp;
+		std::string buf;
+		std::vector<std::vector<float>> embeddings;
+		std::vector<std::string> tokens;
+		while(knowledge_file.get(temp)){
+			if(temp != 0x00){
+				buf.push_back(temp);
+			}
+			else{
+				tokens.push_back(buf);
+				buf.clear();
+				float temp;
+				std::vector<float> temp_emb;
+				for(int i = 0; i < EmbeddingsLens; i++){
+					knowledge_file.read((char*)(&temp), sizeof(temp));
+					temp_emb.push_back(temp);
+				}
+				embeddings.push_back(temp_emb);
+				temp_emb.clear();
+			}
 		}
 		knowledge_file.close();
 
