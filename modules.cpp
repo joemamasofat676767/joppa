@@ -152,17 +152,23 @@ extern "C" __attribute__((visibility("default"))){
 				std::vector<uint16_t> knowledge_values_temp;
 				while(read_i < knowledge_buckets[knowledge_buckets_i] && knowledge_file.read((char*)(&temp), 2)){
 					knowledge_keys_temp.push_back(temp);
+					std::cout << "k: " << temp << "\n";
 					read_i++;
 				}
 				while(knowledge_file.read((char*)(&temp), 2)){
 					if(temp == 0){ break; }
+					std::cout << "v: " << temp << "\n";
 					knowledge_values_temp.push_back(temp);
 				}
 				(*UsrData)->add(std::move(knowledge_keys_temp), std::move(knowledge_values_temp));
 			}
 			knowledge_buckets_i += 2;
 		}
-		char temp;
+
+		luaL_getmetatable(L, "GoodMap_m");
+		lua_setmetatable(L, -2);
+
+        char temp;
 		std::string buf;
 		std::vector<std::vector<float>> embeddings;
 		std::vector<std::string> tokens;
@@ -185,10 +191,22 @@ extern "C" __attribute__((visibility("default"))){
 		}
 		knowledge_file.close();
 
-		luaL_getmetatable(L, "GoodMap_m");
-		lua_setmetatable(L, -2);
+		//sperate lua able of token word and emb. num index by index
+		lua_createtable(L, tokens.size(), 0);
+		for(int i = 0; i < tokens.size(); i++){
+			lua_createtable(L, 2, 0);
+			lua_pushstring(L, tokens[i].c_str());
+			lua_rawseti(L, -2, 1);
+			lua_createtable(L, embeddings[i].size(), 0);
+			for(int j = 0 ; j < embeddings[i].size() ; j++){
+				lua_pushinteger(L, embeddings[i][j]);
+				lua_rawseti(L, -2, j + 1);
+			}
+			lua_rawseti(L, -2, 2);
+			lua_rawseti(L, -2, i + 1);
+		}
 
-		return 1;
+		return 2;
 	}
 
 	float c_math_DotProduct(std::vector<float> vect1, std::vector<float> vect2){

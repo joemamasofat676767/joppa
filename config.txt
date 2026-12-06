@@ -1,3 +1,4 @@
 knowledge.bin
 #this is the specs for knowledge.bin
-3 2 10 1 1 2
+3 1
+3

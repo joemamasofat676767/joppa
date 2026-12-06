@@ -2,19 +2,13 @@ package.cpath = "./?.so;" .. package.cpath
 
 local modules = require("modules")
 
---[[local knowledge = modules.GoodMap()
+local knowledge = modules.GoodMap()
 
 print(knowledge)
 
-knowledge:GoodMap_add({1,2,3}, {4,5,6})
-knowledge:GoodMap_remove({1,2,3})
-knowledge:GoodMap_add({7,8,9}, {10,11,12})
-print(knowledge:GoodMap_get({7,8,9})[1])
-local obama = modules.parse()
-print(obama:GoodMap_get({9,10,11,12,13,14,15,16,17,18})[4])
-
-print(modules.math_CosineSim({1,2,3}, {4,5,6}))
-]]
+local knowledge_patterns, knowlegde_tokens = modules.parse()
+print(knowledge_patterns[1])
+print(knowledge_tokens)
 
 local function LoadBar(amount, length)
 	length = length or 50
