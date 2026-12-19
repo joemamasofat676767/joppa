@@ -129,8 +129,10 @@ extern "C" __attribute__((visibility("default"))){
 					}
 					break;
 				case 2:
+					line_stream.clear();
 					line_stream.str(line);
 					line_stream >> EmbeddingsLens;
+					std::cout << line_stream.str();
 					break;
 			}
 			configs_i++;
@@ -173,16 +175,21 @@ extern "C" __attribute__((visibility("default"))){
 		std::vector<std::vector<float>> embeddings;
 		std::vector<std::string> tokens;
 		while(knowledge_file.get(temp)){
+		std::cout << std::hex << (unsigned int)temp << std::dec << " " << temp << "\n";
 			if(temp != 0x00){
 				buf.push_back(temp);
 			}
 			else{
+				std::cout << "here\n";
+				std::cout << "buf: " << buf << "\n";
 				tokens.push_back(buf);
 				buf.clear();
 				float temp;
 				std::vector<float> temp_emb;
+				std::cout << "emb lens: " << EmbeddingsLens << "\n";
 				for(int i = 0; i < EmbeddingsLens; i++){
 					knowledge_file.read((char*)(&temp), sizeof(temp));
+					std::cout << "emb: " << temp << "\n";
 					temp_emb.push_back(temp);
 				}
 				embeddings.push_back(temp_emb);
