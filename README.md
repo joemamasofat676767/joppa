@@ -1,10 +1,10 @@
-# Overall (lua and c++ version)
+# Overall (c++ version)
 ## ***This is my ai: *joppa*™.***
 
 <img src="./images/logo.jpg" alt="orange hand-drawn smiley face" width="30%">
 
 **joppa is a free on device ai i made for fun. i plan to have it run on mid-end phones for actual local ai.
-Feel free to use this as a template for your own ai. Made by me with lua and C++
+Feel free to use this as a template for your own ai. Made by me with C++
 version: joppa 0.1t** \
 go to [naming](#naming-) to know what the suffix means
 or go to [lore](#lore-%EF%B8%8F) to know why it is named joppa
@@ -16,9 +16,9 @@ Deepseek AI helped me a bit.
 # dependencies 🤝
 *none*
 # Patch Notes 📋
-- created lua and C++ version
+- created C++ version
 ## In development 💻
-- lua and C++ version
+- C++ version
 # specs (for nerds) 📊
 *size*: not tested \
 *ram usage*: not tested
