@@ -205,8 +205,13 @@ extern "C" __attribute__((visibility("default"))){
 			lua_pushstring(L, tokens[i].c_str());
 			lua_rawseti(L, -2, 1);
 			lua_createtable(L, embeddings[i].size(), 0);
+			std::cout << "emb" << i << ": ";
+			for(const auto thing : embeddings[i]){
+				std::cout << thing << " ";
+			}
+			std::cout << "\n";
 			for(int j = 0 ; j < embeddings[i].size() ; j++){
-				lua_pushinteger(L, embeddings[i][j]);
+				lua_pushnumber(L, embeddings[i][j]);
 				lua_rawseti(L, -2, j + 1);
 			}
 			lua_rawseti(L, -2, 2);
