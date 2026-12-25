@@ -222,5 +222,18 @@ float CosineSim(std::vector<float> vect1, std::vector<float> vect2){
 	return result;
 }
 int main(){
+	auto [patterns, tokens, embeddings] = parse();
+
+	for(const auto& token : tokens){
+		std::cout << token << " ";
+	}
+	std::cout << "\n";
+	for(const auto& emb : embeddings){
+		for(const auto& num : emb){
+			std::cout << num << " ";
+		}
+		std::cout << "\n";
+	}
+
 	return 0;
 }
